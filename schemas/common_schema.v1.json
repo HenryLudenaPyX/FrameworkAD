@@ -1,0 +1,375 @@
+{
+  "$defs": {
+    "CertTemplateEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "raw_metadata": {
+          "additionalProperties": true,
+          "title": "Raw Metadata",
+          "type": "object"
+        },
+        "entity_type": {
+          "const": "cert_template",
+          "default": "cert_template",
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "ca_name": {
+          "title": "Ca Name",
+          "type": "string"
+        },
+        "template_name": {
+          "title": "Template Name",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "vulnerabilities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Vulnerabilities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ca_name",
+        "template_name"
+      ],
+      "title": "CertTemplateEntity",
+      "type": "object"
+    },
+    "HostEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "raw_metadata": {
+          "additionalProperties": true,
+          "title": "Raw Metadata",
+          "type": "object"
+        },
+        "entity_type": {
+          "const": "host",
+          "default": "host",
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "ips": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ips",
+          "type": "array"
+        },
+        "fqdn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fqdn"
+        },
+        "netbios_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Netbios Name"
+        },
+        "sid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sid"
+        },
+        "os": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Os"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "smb_signing": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Smb Signing"
+        }
+      },
+      "title": "HostEntity",
+      "type": "object"
+    },
+    "ServiceEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "raw_metadata": {
+          "additionalProperties": true,
+          "title": "Raw Metadata",
+          "type": "object"
+        },
+        "entity_type": {
+          "const": "service",
+          "default": "service",
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "host_ref": {
+          "title": "Host Ref",
+          "type": "string"
+        },
+        "port": {
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Port",
+          "type": "integer"
+        },
+        "protocol": {
+          "default": "tcp",
+          "enum": [
+            "tcp",
+            "udp"
+          ],
+          "title": "Protocol",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "host_ref",
+        "port",
+        "name"
+      ],
+      "title": "ServiceEntity",
+      "type": "object"
+    },
+    "StructuralRelation": {
+      "additionalProperties": false,
+      "properties": {
+        "source_ref": {
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "target_ref": {
+          "title": "Target Ref",
+          "type": "string"
+        },
+        "relation_type": {
+          "enum": [
+            "EXPOSES_SERVICE",
+            "MEMBER_OF",
+            "ADMIN_TO",
+            "HAS_SESSION",
+            "CAN_COERCE",
+            "CAN_ENROLL",
+            "GENERIC_ALL"
+          ],
+          "title": "Relation Type",
+          "type": "string"
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": true,
+          "title": "Properties"
+        }
+      },
+      "required": [
+        "source_ref",
+        "target_ref",
+        "relation_type"
+      ],
+      "title": "StructuralRelation",
+      "type": "object"
+    },
+    "UserEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "raw_metadata": {
+          "additionalProperties": true,
+          "title": "Raw Metadata",
+          "type": "object"
+        },
+        "entity_type": {
+          "const": "user",
+          "default": "user",
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "sam_account_name": {
+          "title": "Sam Account Name",
+          "type": "string"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "sid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sid"
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enabled"
+        },
+        "spns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Spns",
+          "type": "array"
+        },
+        "dont_req_preauth": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dont Req Preauth"
+        }
+      },
+      "required": [
+        "sam_account_name",
+        "domain"
+      ],
+      "title": "UserEntity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tool": {
+      "title": "Tool",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "entities": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "cert_template": "#/$defs/CertTemplateEntity",
+            "host": "#/$defs/HostEntity",
+            "service": "#/$defs/ServiceEntity",
+            "user": "#/$defs/UserEntity"
+          },
+          "propertyName": "entity_type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/HostEntity"
+          },
+          {
+            "$ref": "#/$defs/UserEntity"
+          },
+          {
+            "$ref": "#/$defs/ServiceEntity"
+          },
+          {
+            "$ref": "#/$defs/CertTemplateEntity"
+          }
+        ]
+      },
+      "title": "Entities",
+      "type": "array"
+    },
+    "relations": {
+      "items": {
+        "$ref": "#/$defs/StructuralRelation"
+      },
+      "title": "Relations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "tool",
+    "target"
+  ],
+  "title": "IngestionPayload",
+  "type": "object"
+}
