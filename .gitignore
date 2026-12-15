@@ -1,5 +1,11 @@
+<<<<<<< HEAD
 ﻿.venv/
 __pycache__/
 *.py[cod]
 run_live_lab*.py
 lab_*.json
+=======
+/.pytest_cache
+/.venv
+/test_live_lab.py
+>>>>>>> 2202af33e99a719110c24310ce49a9d99865a981
