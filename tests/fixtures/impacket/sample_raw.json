@@ -1,0 +1,37 @@
+{
+  "hosts": [
+    {
+      "ip": "192.168.10.15",
+      "hostname": "APP01",
+      "domain": "CORP.LOCAL",
+      "os": "Windows Server 2019",
+      "signing": false,
+      "shares": ["C$", "IPC$", "Backups"],
+      "sessions": [
+        {
+          "user": "admin_ops",
+          "domain": "CORP.LOCAL",
+          "client_ip": "192.168.10.50"
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "sam_account_name": "admin_ops",
+      "domain": "CORP.LOCAL",
+      "enabled": true,
+      "spns": [],
+      "dont_req_preauth": true
+    }
+  ],
+  "services": [
+    {
+      "host_ref": "192.168.10.15",
+      "port": 445,
+      "protocol": "tcp",
+      "name": "smb",
+      "version": "Windows Server 2019"
+    }
+  ]
+}
